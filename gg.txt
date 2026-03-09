@@ -1,0 +1,26 @@
+mvn clean
+mvn spring-boot:run
+
+http://localhost:8090/
+
+=== CONFIGURATION POSTGRESQL ===
+Utilisateur : postgres
+Mot de passe : nombana1234
+Base : correction_db
+
+=== ACCÈS AUX FONCTIONNALITÉS ===
+🏠 Menu Principal : http://localhost:8090/
+🧮 Calcul Notes : http://localhost:8090/notes/calcul
+👨‍🎓 Candidats : http://localhost:8090/candidats
+📚 Matières : http://localhost:8090/matieres
+👨‍🏫 Correcteurs : http://localhost:8090/correcteurs
+📝 Notes : http://localhost:8090/notes
+📄 Feuilles : http://localhost:8090/feuilles
+⚙️ Règles : http://localhost:8090/regles
+
+=== TESTS DISPONIBLES ===
+Alice (1) + Maths (1) = 15.00 (MAX car écart > 3)
+Bob (2) + Maths (1) = 11.00 (MAX car écart > 3)
+Claire (3) + Physique (2) = 15.50 (moyenne)
+Bob (2) + Info (3) = 14.00 (DEUXIEME car écart > 5)
+Emma (5) + Chimie (4) = 11.00 (MIN)

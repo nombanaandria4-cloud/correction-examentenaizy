@@ -1,0 +1,285 @@
+/* Barre de navigation */
+.navbar {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.98), rgba(76, 29, 149, 0.4));
+    backdrop-filter: blur(20px);
+    border-bottom: 3px solid var(--violet-neon);
+    box-shadow: 
+        0 8px 32px rgba(139, 92, 246, 0.4),
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-height: 80px;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 30px;
+    height: 80px;
+    position: relative;
+}
+
+.nav-brand {
+    position: absolute;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--blanc-neon);
+    font-weight: 800;
+    font-size: 1.3rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+.nav-brand:hover {
+    transform: scale(1.05) translateY(-2px);
+    text-shadow: 
+        0 0 30px rgba(139, 92, 246, 0.8),
+        0 0 60px rgba(0, 212, 255, 0.4);
+}
+
+.nav-logo {
+    font-size: 2.2rem;
+    margin-right: 12px;
+    animation: pulse 2.5s infinite;
+    filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.6));
+}
+
+.nav-title {
+    background: linear-gradient(135deg, var(--cyan-neon), var(--violet-neon));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 0 120px;
+}
+
+.nav-item {
+    padding: 14px 24px;
+    text-decoration: none;
+    color: var(--blanc-neon);
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+}
+
+.nav-item:hover::before {
+    left: 100%;
+}
+
+.nav-item:hover::after {
+    width: 100%;
+    height: 100%;
+}
+
+.nav-item:hover {
+    background: linear-gradient(135deg, var(--violet-neon), var(--cyan-neon));
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        0 12px 30px rgba(139, 92, 246, 0.6),
+        0 6px 16px rgba(0, 212, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: var(--cyan-neon);
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--cyan-neon), var(--violet-neon));
+    border-color: var(--cyan-neon);
+    box-shadow: 
+        0 8px 25px rgba(0, 212, 255, 0.5),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Animation pour la navbar */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+        filter: blur(10px);
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1); 
+        filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.6));
+    }
+    50% { 
+        transform: scale(1.1); 
+        filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8));
+    }
+}
+
+/* Responsive pour la navbar */
+@media (max-width: 1200px) {
+    .nav-container {
+        padding: 0 20px;
+    }
+    
+    .nav-menu {
+        padding: 0 100px;
+    }
+    
+    .nav-brand {
+        left: 20px;
+        font-size: 1.2rem;
+    }
+    
+    .nav-logo {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        min-height: 70px;
+    }
+    
+    .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+        min-height: 70px;
+    }
+    
+    .nav-brand {
+        position: static;
+        font-size: 1.1rem;
+    }
+    
+    .nav-logo {
+        font-size: 1.8rem;
+        margin-right: 8px;
+    }
+    
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 0;
+        width: 100%;
+    }
+    
+    .nav-item {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        min-height: 60px;
+    }
+    
+    .nav-container {
+        padding: 10px;
+        min-height: 60px;
+    }
+    
+    .nav-brand {
+        font-size: 1rem;
+    }
+    
+    .nav-logo {
+        font-size: 1.5rem;
+        margin-right: 6px;
+    }
+    
+    .nav-item {
+        padding: 8px 12px;
+        font-size: 0.7rem;
+        letter-spacing: 0.3px;
+    }
+}
+
+/* Effet de brillance au survol */
+.nav-item:hover {
+    background: 
+        linear-gradient(135deg, var(--violet-neon), var(--cyan-neon)),
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* Effet de néon sur les liens actifs */
+.nav-item.active,
+.nav-item:hover {
+    position: relative;
+}
+
+.nav-item.active::before,
+.nav-item:hover::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--cyan-neon), var(--violet-neon), var(--cyan-neon));
+    border-radius: 32px;
+    z-index: -1;
+    opacity: 0.6;
+    animation: borderGlow 2s linear infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}

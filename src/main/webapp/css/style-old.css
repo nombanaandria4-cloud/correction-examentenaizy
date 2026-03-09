@@ -1,0 +1,531 @@
+/* Design Futuriste Violet - Système de Calcul de Notes */
+
+@import url('navbar.css');
+
+/* Variables CSS pour le thème futuriste */
+:root {
+    --violet-principal: #7c3aed;
+    --violet-clair: #9f7aea;
+    --violet-sombre: #5b21b6;
+    --violet-fonce: #4c1d95;
+    --violet-neon: #8b5cf6;
+    --violet-cosmique: #6d28d9;
+    --bleu-cosmique: #312e81;
+    --noir-espace: #0f0f23;
+    --gris-futuriste: #1a1a2e;
+    --blanc-neon: #f0f0ff;
+    --cyan-neon: #00d4ff;
+    --rose-neon: #ff006e;
+    --vert-neon: #00ff88;
+    --orange-neon: #ff8800;
+}
+
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, var(--noir-espace) 0%, var(--bleu-cosmique) 50%, var(--violet-fonce) 100%);
+    min-height: 100vh;
+    color: var(--blanc-neon);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fond animé avec particules */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(167, 139, 250, 0.2) 0%, transparent 50%);
+    animation: particulesFlottantes 20s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes particulesFlottantes {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(90deg); }
+    50% { transform: translateY(-10px) rotate(180deg); }
+    75% { transform: translateY(-30px) rotate(270deg); }
+}
+
+/* Grille futuriste en arrière-plan */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(124, 58, 237, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grilleAnimée 10s linear infinite;
+    z-index: -2;
+}
+
+@keyframes grilleAnimée {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+/* Container principal */
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Carte futuriste */
+.card {
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.9), rgba(76, 29, 149, 0.3));
+    border: 2px solid var(--violet-neon);
+    border-radius: 20px;
+    box-shadow: 
+        0 0 30px rgba(139, 92, 246, 0.5),
+        0 0 60px rgba(124, 58, 237, 0.3),
+        inset 0 0 30px rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: carteFlottante 6s ease-in-out infinite;
+}
+
+@keyframes carteFlottante {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 
+        0 15px 40px rgba(139, 92, 246, 0.7),
+        0 0 80px rgba(124, 58, 237, 0.5),
+        inset 0 0 40px rgba(139, 92, 246, 0.2);
+}
+
+/* Effet de bordure animée */
+.card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--cyan-neon), var(--violet-neon), var(--rose-neon), var(--cyan-neon));
+    border-radius: 20px;
+    z-index: -1;
+    animation: bordureAnimée 3s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+@keyframes bordureAnimée {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Header futuriste */
+.header {
+    background: linear-gradient(135deg, var(--violet-cosmique), var(--violet-neon));
+    color: var(--blanc-neon);
+    padding: 40px 30px;
+    text-align: center;
+    border-radius: 18px 18px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: balayageHeader 3s ease-in-out infinite;
+}
+
+@keyframes balayageHeader {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 
+        0 0 20px rgba(139, 92, 246, 0.8),
+        0 0 40px rgba(124, 58, 237, 0.6);
+    position: relative;
+    z-index: 1;
+}
+
+.header p {
+    font-size: 1.2rem;
+    margin: 0;
+    opacity: 0.9;
+    font-weight: 300;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Body de la carte */
+.card-body {
+    padding: 40px 35px;
+    position: relative;
+}
+
+/* Alertes futuristes */
+.alert {
+    padding: 20px 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    animation: alertApparition 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes alertApparition {
+    0% { 
+        opacity: 0;
+        transform: translateY(-20px) scale(0.8);
+    }
+    100% { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.alert::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 2px;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(255, 0, 110, 0.1));
+    color: #ff6b9d;
+    border: 1px solid rgba(255, 0, 110, 0.3);
+    box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+}
+
+.alert-danger::before {
+    background: var(--rose-neon);
+    box-shadow: 0 0 10px var(--rose-neon);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 255, 136, 0.1));
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.alert-success::before {
+    background: var(--vert-neon);
+    box-shadow: 0 0 10px var(--vert-neon);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.1));
+    color: #00d4ff;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.alert-info::before {
+    background: var(--cyan-neon);
+    box-shadow: 0 0 10px var(--cyan-neon);
+}
+
+.alert h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.alert p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* Note résultat avec effet néon */
+.note-resultat {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--cyan-neon);
+    text-shadow: 
+        0 0 20px var(--cyan-neon),
+        0 0 40px var(--cyan-neon),
+        0 0 60px var(--cyan-neon);
+    animation: neonPulse 2s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes neonPulse {
+    0%, 100% { 
+        text-shadow: 
+            0 0 20px var(--cyan-neon),
+            0 0 40px var(--cyan-neon),
+            0 0 60px var(--cyan-neon);
+    }
+    50% { 
+        text-shadow: 
+            0 0 30px var(--cyan-neon),
+            0 0 60px var(--cyan-neon),
+            0 0 80px var(--cyan-neon);
+    }
+}
+
+/* Formulaire futuriste */
+.form-group {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--violet-clair);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.form-control {
+    width: 100%;
+    padding: 18px 20px;
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.8), rgba(76, 29, 149, 0.2));
+    border: 2px solid var(--violet-neon);
+    border-radius: 15px;
+    font-size: 1.1rem;
+    color: var(--blanc-neon);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+        inset 0 0 20px rgba(139, 92, 246, 0.1),
+        0 0 10px rgba(139, 92, 246, 0.2);
+    position: relative;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--cyan-neon);
+    box-shadow: 
+        inset 0 0 30px rgba(0, 212, 255, 0.2),
+        0 0 30px rgba(0, 212, 255, 0.5),
+        0 0 50px rgba(0, 212, 255, 0.3);
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.9), rgba(76, 29, 149, 0.3));
+}
+
+.form-control:hover {
+    border-color: var(--violet-clair);
+    box-shadow: 
+        inset 0 0 25px rgba(139, 92, 246, 0.2),
+        0 0 20px rgba(139, 92, 246, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Placeholder stylisé */
+.form-control::placeholder {
+    color: rgba(240, 240, 255, 0.5);
+    font-style: italic;
+}
+
+/* Bouton futuriste */
+.btn-submit {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--violet-cosmique), var(--violet-neon));
+    color: var(--blanc-neon);
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 10px 30px rgba(124, 58, 237, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    margin-top: 20px;
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 15px 40px rgba(124, 58, 237, 0.6),
+        inset 0 0 30px rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, var(--violet-neon), var(--cyan-neon));
+}
+
+.btn-submit:hover::before {
+    left: 100%;
+}
+
+.btn-submit:active {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 
+        0 8px 25px rgba(124, 58, 237, 0.5),
+        inset 0 0 25px rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    
+    .card {
+        border-radius: 15px;
+    }
+    
+    .header {
+        padding: 30px 20px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .card-body {
+        padding: 30px 25px;
+    }
+    
+    .form-control {
+        padding: 15px 18px;
+        font-size: 1rem;
+    }
+    
+    .btn-submit {
+        padding: 18px;
+        font-size: 1.1rem;
+    }
+    
+    .note-resultat {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 10px auto;
+        padding: 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .header p {
+        font-size: 1rem;
+    }
+    
+    .card-body {
+        padding: 25px 20px;
+    }
+    
+    .note-resultat {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animation de chargement */
+@keyframes pulseGlobale {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.container {
+    animation: pulseGlobale 4s ease-in-out infinite;
+}
+
+/* Effet de particules autour des éléments interactifs */
+.form-control:focus,
+.btn-submit:hover {
+    position: relative;
+}
+
+.form-control:focus::after,
+.btn-submit:hover::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.form-control:focus::after {
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+    animation: pulseFocus 2s ease-in-out infinite;
+}
+
+.btn-submit:hover::after {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+    animation: pulseBouton 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseFocus {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+}
+
+@keyframes pulseBouton {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.8; }
+}
